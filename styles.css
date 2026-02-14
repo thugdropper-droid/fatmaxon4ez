@@ -1,0 +1,698 @@
+/* =============================================
+   VALENTINE WEBSITE — STYLISH & BOLD
+   Syne (характерный, стильный) + Inter
+   Violet-pink romantic aesthetic
+   ============================================= */
+
+/* --- Reset --- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Base --- */
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Syne', 'Inter', -apple-system, sans-serif;
+    background-color: #0f0818;
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(190, 100, 220, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(220, 120, 200, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(140, 80, 180, 0.08) 0%, transparent 40%),
+        radial-gradient(ellipse at 30% 60%, rgba(160, 70, 200, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 30%, rgba(200, 90, 210, 0.05) 0%, transparent 60%);
+    color: #f4ebf8;
+    overflow: hidden;
+    height: 100dvh;
+    width: 100vw;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* --- Film grain overlay --- */
+body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    filter: url(#grain);
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* --- Pages --- */
+.page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+    z-index: 1;
+}
+
+.page.active {
+    display: flex;
+    opacity: 1;
+    z-index: 10;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    max-width: 680px;
+    padding: 50px 32px 180px;
+    z-index: 5;
+    position: relative;
+}
+
+.content--top {
+    justify-content: flex-start;
+    padding-top: 22vh;
+}
+
+.content--question {
+    gap: 60px;
+}
+
+/* --- Floating emoji --- */
+.hearts {
+    display: none;
+}
+
+/* ===========================================
+   PAGE 1 — NAME SELECTOR
+   =========================================== */
+
+.page1-content {
+    gap: 32px;
+}
+
+.page1-title {
+    font-family: 'Syne', 'Inter', sans-serif;
+    font-size: clamp(2.8rem, 9vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: rgba(244, 235, 248, 0.95);
+    margin: 0;
+}
+
+.page1-for {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.page1-for-text {
+    font-family: 'Syne', 'Inter', sans-serif;
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: rgba(244, 235, 248, 0.75);
+}
+
+.name-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.bracket {
+    display: none;
+}
+
+.name {
+    font-family: 'Syne', 'Inter', sans-serif;
+    font-size: clamp(4rem, 14vw, 7.5rem);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1;
+    min-height: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: pan-y;
+    cursor: ns-resize;
+    background: linear-gradient(
+        135deg,
+        #f0d8f8 0%,
+        #e5b8f2 15%,
+        #d495ea 30%,
+        #c370e2 45%,
+        #b050d8 60%,
+        #d495ea 75%,
+        #f0d8f8 90%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerGrad 7s ease-in-out infinite;
+    filter: drop-shadow(0 0 40px rgba(176, 80, 216, 0.3));
+    transition: transform 0.3s ease;
+}
+
+@keyframes shimmerGrad {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* ===========================================
+   TYPOGRAPHY
+   =========================================== */
+
+/* White title — bold stylish sans */
+.title-white {
+    font-family: 'Syne', 'Inter', sans-serif;
+    font-size: clamp(2rem, 6.5vw, 3.6rem);
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: rgba(244, 235, 248, 0.88);
+    margin-bottom: 12px;
+}
+
+/* Gradient title — violet-pink gradient with italic */
+.title-gradient {
+    font-family: 'Syne', 'Inter', sans-serif;
+    font-size: clamp(2rem, 6.5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+}
+
+.title-gradient,
+.title-gradient em {
+    font-style: italic;
+    background: linear-gradient(
+        135deg,
+        #f0d8f8 0%,
+        #e5b8f2 15%,
+        #d495ea 30%,
+        #c370e2 45%,
+        #b050d8 60%,
+        #d495ea 75%,
+        #f0d8f8 90%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerGrad 7s ease-in-out infinite;
+    filter: drop-shadow(0 0 35px rgba(176, 80, 216, 0.2));
+}
+
+/* Bold variant for final/accent lines */
+.title-bold {
+    font-weight: 800;
+    font-size: clamp(2.4rem, 8vw, 4.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.title-huge {
+    font-size: clamp(2.8rem, 9.5vw, 5.2rem);
+    line-height: 1.15;
+}
+
+.title-centered {
+    text-align: center;
+    width: 100%;
+}
+
+.title-single-line,
+.single-line {
+    /* Removed nowrap to prevent text cutoff */
+}
+
+/* Fade-in animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s ease forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================================
+   BUTTONS — LIQUID GLASS STYLE
+   =========================================== */
+
+/* Primary CTA button — Liquid Glass */
+.btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0.02em;
+    padding: 20px 64px;
+    border: 1.5px solid rgba(184, 101, 224, 0.3);
+    border-radius: 60px;
+    background: 
+        linear-gradient(135deg, rgba(200, 138, 232, 0.15) 0%, rgba(184, 101, 224, 0.1) 100%),
+        rgba(255, 255, 255, 0.05);
+    color: #f2e9f8;
+    cursor: pointer;
+    position: relative;
+    z-index: 20;
+    overflow: hidden;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow:
+        0 8px 32px rgba(160, 64, 216, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:active {
+    transform: scale(0.97);
+    background: 
+        linear-gradient(135deg, rgba(200, 138, 232, 0.25) 0%, rgba(184, 101, 224, 0.2) 100%),
+        rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 4px 20px rgba(160, 64, 216, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Floating escape buttons — Liquid Glass */
+.btn-float {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0.02em;
+    padding: 18px 56px;
+    border-radius: 60px;
+    cursor: pointer;
+    position: absolute;
+    z-index: 15;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: all 0.25s ease;
+}
+
+.btn-float:not(.btn-float--outline) {
+    border: 1.5px solid rgba(184, 101, 224, 0.35);
+    background: 
+        linear-gradient(135deg, rgba(200, 138, 232, 0.2) 0%, rgba(184, 101, 224, 0.15) 100%),
+        rgba(255, 255, 255, 0.06);
+    color: #f2e9f8;
+    box-shadow:
+        0 6px 30px rgba(160, 64, 216, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-float--outline {
+    border: 1px solid rgba(232, 212, 248, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+    color: rgba(242, 233, 248, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-float:active {
+    transform: scale(0.95);
+    background: 
+        linear-gradient(135deg, rgba(200, 138, 232, 0.3) 0%, rgba(184, 101, 224, 0.25) 100%),
+        rgba(255, 255, 255, 0.1);
+}
+
+/* Secret love button — Liquid Glass */
+.btn-secret {
+    position: fixed;
+    bottom: 48px;
+    right: 28px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.5;
+    padding: 18px 30px;
+    max-width: 250px;
+    border: 1px solid rgba(184, 101, 224, 0.25);
+    border-radius: 24px;
+    background: 
+        linear-gradient(135deg, rgba(200, 138, 232, 0.12) 0%, rgba(160, 64, 216, 0.08) 100%),
+        rgba(255, 255, 255, 0.03);
+    color: rgba(242, 233, 248, 0.5);
+    cursor: pointer;
+    z-index: 20;
+    text-align: center;
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    transition: all 0.35s ease;
+    box-shadow:
+        0 0 28px rgba(160, 64, 216, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-secret:active,
+.btn-secret.pressed {
+    background: 
+        linear-gradient(135deg, rgba(200, 138, 232, 0.35) 0%, rgba(160, 64, 216, 0.25) 100%),
+        rgba(255, 255, 255, 0.08);
+    color: #f2e9f8;
+    border-color: rgba(184, 101, 224, 0.4);
+    box-shadow:
+        0 0 48px rgba(160, 64, 216, 0.4),
+        0 0 92px rgba(160, 64, 216, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transform: scale(0.97);
+}
+
+/* ===========================================
+   PAGE 3 — QUESTION BUTTONS
+   =========================================== */
+
+.question-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.question-buttons .btn-float {
+    position: static;
+}
+
+/* ===========================================
+   PAGE 2 — LOVE METER / SLIDER
+   =========================================== */
+
+.meter {
+    width: 100%;
+    position: relative;
+    padding: 30px 0;
+    touch-action: none;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.meter__track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 100px;
+    position: relative;
+    overflow: visible;
+    transition: height 0.4s ease;
+}
+
+.meter__track.fat {
+    height: 20px;
+}
+
+.meter__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #c88ae8, #b865e0, #a040d8);
+    border-radius: 100px;
+    box-shadow: 0 0 32px rgba(160, 64, 216, 0.45);
+}
+
+.meter__thumb {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: 
+        linear-gradient(135deg, rgba(242, 233, 248, 0.9) 0%, rgba(232, 212, 248, 0.8) 100%);
+    border: 3px solid #b865e0;
+    box-shadow:
+        0 0 26px rgba(160, 64, 216, 0.55),
+        0 0 60px rgba(160, 64, 216, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10;
+    transition: width 0.3s ease, height 0.3s ease, border-width 0.3s ease, box-shadow 0.35s ease;
+}
+
+.meter__thumb.fat {
+    width: 46px;
+    height: 46px;
+    border-width: 4px;
+    box-shadow:
+        0 0 38px rgba(160, 64, 216, 0.7),
+        0 0 80px rgba(160, 64, 216, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.meter__label {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: 0.01em;
+    margin-top: 32px;
+    min-height: 52px;
+    transition: all 0.35s ease;
+}
+
+.meter__label.final {
+    font-weight: 800;
+    background: linear-gradient(
+        135deg,
+        #e8d4f8,
+        #d8b0f0,
+        #c88ae8,
+        #b865e0
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pulse 1.3s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ===========================================
+   PAGE 5 — MEDIA
+   =========================================== */
+
+.media-wrap {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-stage {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-stage video {
+    max-width: 82%;
+    max-height: 68%;
+    border-radius: 18px;
+    object-fit: contain;
+    position: relative;
+    z-index: 20;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.55);
+}
+
+.media-stage .photo-item {
+    position: absolute;
+    width: 290px;
+    height: auto;
+    max-height: 390px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 10;
+}
+
+.media-stage .photo-item.visible {
+    opacity: 1;
+}
+
+/* ===========================================
+   PAGE 7 — FINALE TEXT
+   =========================================== */
+
+.finale-text {
+    max-width: 580px;
+    text-align: center;
+}
+
+.finale-para {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.15rem, 4.5vw, 1.6rem);
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    color: rgba(244, 235, 248, 0.85);
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.finale-para--bold {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+    background: linear-gradient(135deg, #e8d4f8, #c88ae8, #b865e0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.finale-btn {
+    margin-top: 40px;
+    transform: translateY(20px);
+}
+
+.finale-glow {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(160, 64, 216, 0.24) 0%, transparent 70%);
+    filter: blur(65px);
+    pointer-events: none;
+    animation: glowPulse 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.45); opacity: 1; }
+}
+
+/* ===========================================
+   PAGE 8 — PHOTO BACKGROUND
+   =========================================== */
+
+.page-photo {
+    background-image: url('public/final-photo.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #0d0815;
+}
+
+.page-photo::before {
+    display: none;
+}
+
+/* ===========================================
+   EMOJI EXPLOSION
+   =========================================== */
+
+.emoji-pop {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 2.2rem;
+    animation: popAnim 1.3s ease-out forwards;
+}
+
+@keyframes popAnim {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(var(--rot));
+    }
+}
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+
+@media (max-width: 420px) {
+    .content { padding: 40px 28px 160px; }
+    .content--top { padding-top: 18vh; }
+    .page1-content { gap: 24px; }
+    .page1-title { font-size: clamp(2.4rem, 8vw, 4rem); }
+    .page1-for-text { font-size: clamp(1.5rem, 5vw, 2.6rem); }
+    .bracket { font-size: clamp(3.2rem, 12vw, 6rem); }
+    .name { font-size: clamp(3.2rem, 12vw, 6rem); }
+    .finale-text { max-width: 90%; padding: 30px 20px 140px; }
+    .media-stage .photo-item { width: 210px; max-height: 270px; }
+    .btn { padding: 18px 48px; font-size: 1rem; }
+    .btn-float { padding: 16px 42px; font-size: 0.95rem; }
+    .btn-secret { bottom: 36px; right: 20px; padding: 16px 26px; }
+    .title-white, .title-gradient { font-size: clamp(1.8rem, 6.5vw, 3.2rem); }
+    .title-huge { font-size: clamp(2.4rem, 9vw, 4.6rem); }
+    .title-bold { font-size: clamp(2.1rem, 7.5vw, 4rem); }
+    .finale-para { font-size: clamp(1.05rem, 4vw, 1.4rem); }
+    .finale-para--bold { font-size: clamp(1.15rem, 4.5vw, 1.55rem); }
+}
+
+/* Mac 13" optimization */
+@media (min-width: 1280px) and (max-width: 1440px) {
+    .page-photo {
+        background-size: contain;
+        background-position: center;
+    }
+}
+
+/* Larger desktop screens */
+@media (min-width: 1441px) {
+    .page-photo {
+        background-size: auto 90vh;
+        background-position: center;
+    }
+}

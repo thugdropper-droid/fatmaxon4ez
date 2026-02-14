@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1c1026">
+    <title>Для тебя ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- SVG noise for grain texture -->
+    <svg style="position:absolute;width:0;height:0">
+        <filter id="grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+        </filter>
+    </svg>
+
+    <!-- PAGE 1 -->
+    <div id="page1" class="page active">
+        <div class="hearts"></div>
+        <div class="content page1-content">
+            <h1 class="page1-title">Валентинка</h1>
+            <div class="page1-for">
+                <span class="page1-for-text">Для</span>
+                <div class="name-wrapper">
+                    <span class="name" id="nameDisplay">Фатимы</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2 (slider) -->
+    <div id="page2" class="page">
+        <div class="hearts"></div>
+        <div class="content">
+            <h1 class="title-gradient title-bold"><em>О тебе 👇</em></h1>
+            <div class="meter" id="meterWrap">
+                <div class="meter__track" id="meterTrack">
+                    <div class="meter__fill" id="meterFill"></div>
+                </div>
+                <div class="meter__thumb" id="meterThumb"></div>
+            </div>
+            <p class="meter__label" id="meterLabel">Ты прикл ;)</p>
+        </div>
+    </div>
+
+    <!-- PAGE 3 (question) -->
+    <div id="page3" class="page">
+        <div class="hearts"></div>
+        <div class="content content--question">
+            <h1 class="title-gradient title-bold title-single-line"><em>Я тебе нравлюсь?</em></h1>
+            <div class="question-buttons">
+                <button id="yesBtn2" class="btn-float">Да</button>
+                <button id="noBtn2" class="btn-float btn-float--outline">Нет</button>
+            </div>
+        </div>
+        <button id="page2ContinueBtn" class="btn-secret">Ты мне не нравишься, я тебя люблю 💘</button>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div id="page4" class="page">
+        <div class="hearts"></div>
+        <div class="content">
+            <h1 class="title-gradient title-huge title-bold title-centered"><em>Ты &gt;&gt;</em></h1>
+        </div>
+    </div>
+
+    <!-- PAGE 5 (old 7) -->
+    <div id="page5" class="page">
+        <div class="hearts"></div>
+        <div class="media-wrap">
+            <div id="media-container" class="media-stage"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 6 (old 8) -->
+    <div id="page6" class="page">
+        <div class="hearts"></div>
+        <div class="content">
+            <h1 class="title-white title-huge">Будешь моей</h1>
+            <h1 class="title-gradient title-huge title-bold"><em>Valentine?</em></h1>
+        </div>
+        <button id="valentineYesBtn" class="btn-float">Да ❤️</button>
+        <button id="valentineNoBtn" class="btn-float btn-float--outline">Нет</button>
+    </div>
+
+    <!-- PAGE 7 (old 9) -->
+    <div id="page7" class="page">
+        <div class="hearts"></div>
+        <div class="content finale-text">
+            <div class="finale-glow"></div>
+            <p class="finale-para">Очень неожиданно, в моей жизни появился человек, чья энергия заряжает меня искренним счастьем.</p>
+            <p class="finale-para finale-para--bold">Ты самое светлое и настоящее, люблю тебя &lt;3</p>
+            <button id="finaleBtn" class="btn finale-btn" style="opacity:0;pointer-events:none;">С Днем Святого Валентина!</button>
+        </div>
+    </div>
+
+    <!-- PAGE 8 (final photo) -->
+    <div id="page8" class="page page-photo">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
